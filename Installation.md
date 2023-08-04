@@ -89,6 +89,18 @@ sudo apt install pigz default-jre perl
      -h, --help           Print kakapo help information.
    ```
 
+   If you get an error, try running this:
+
+   ```bash
+   ${HOME}/.local/bin/kakapo
+   ```
+
+   If this command works, you will need to add the following line to the end of your `${HOME}/.bashrc` (for BASH) or `${HOME}/.zshrc` (for ZSH) file:
+
+   ```bash
+   export PATH="$PATH:${HOME}/.local/bin"
+   ```
+
 4. Kakapo is now installed, but not quite ready to use. Kakapo can install additional dependencies on it's own. The dependencies will be installed to `${HOME}/.local/share/kakapo/dependencies` directory and will not interfere with or overwrite any of the software on your system. If you would like to only install those dependencies that cannot be found on your system, run this command:
 
    ```bash
