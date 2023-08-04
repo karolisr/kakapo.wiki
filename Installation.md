@@ -9,7 +9,7 @@ Before installing Kakapo, ensure that your system meets the following requiremen
 - **RAM:** Minimum 16 GB (32 GB or more recommended)
 - **Disk Space:** Raw read files will be downloaded and processed, while they will be stored in a compressed form, depending on the number of samples in your analysis, you may need hundreds of gigabytes of free disk space.
 
-Kakapo was designed for, and should work on, machines running macOS or Linux, including [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install). If you choose to try running Kakapo on Windows Subsystem for Linux, I suggest using the latest Ubuntu distribution available on the Microsoft store.
+Kakapo was designed for, and should work on, machines running macOS or Linux, including [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install). If you choose to run Kakapo on Windows Subsystem for Linux, I suggest using the latest Ubuntu distribution available on the [Microsoft store](https://apps.microsoft.com/store/detail/ubuntu/9PDXGNCFSCZV).
 
 Kakapo supports Python 3 and will **not** work with Python 2. Use `pip` command below to install. In case you have both Python 2 and Python 3 on your system, or if you are not certain, make sure you have a Python 3 version of `pip` by running the commands below:
 
