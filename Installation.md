@@ -113,19 +113,19 @@ sudo apt install pigz default-jre perl
 
 4. Kakapo is now installed, but not quite ready to use. Kakapo can install additional dependencies on its own. The dependencies are installed to `${HOME}/.local/share/kakapo/dependencies` directory and should not interfere with other software on your computer. 
 
-To only install those dependencies that cannot be currently found on your system, run this command:
+    To only install those dependencies that cannot be currently found on your system, run this command:
 
    ```bash
    kakapo --install-deps
    ```
 
-   For reproducibility, you may wish kakapo to install _all_ dependencies, including those that you may already have. (This is useful and does not take much space, but it will possibly replicate some packages, which will also be installed in a local Kakapo folder.)
+    For reproducibility, you may wish kakapo to install _all_ dependencies, including those that you may already have. (This is useful and does not take much space, but it will possibly replicate some packages, which will also be installed in a local Kakapo folder.)
 
    ```bash
    kakapo --force-deps --install-deps
    ```
 
-   **Note**, that the `--force-deps` option can also be used when _running_ (as opposed to installing) kakapo later to ensure that only the dependencies installed by kakapo are used by it. You can rerun `kakapo --install-deps` command at any point, with and/or without the `--force-deps` option to see which programs (their versions and paths) kakapo "sees" and will use. For example, on my system I see this output:
+    **Note**, that the `--force-deps` option can also be used when _running_ (as opposed to installing) kakapo later to ensure that only the dependencies installed by kakapo are used by it. You can rerun `kakapo --install-deps` command at any point, with and/or without the `--force-deps` option to see which programs (their versions and paths) kakapo "sees" and will use. For example, on my system I see this output:
 
    ```
    gzip is available: gzip 1.10 /usr/bin/gzip
@@ -146,14 +146,14 @@ To only install those dependencies that cannot be currently found on your system
    kakapolib is available: /home/karolis/SyncThing/python/kakapo/kakapo/utils/c/lib/kakapolib_linux_x86_64.so
    ```
 
-   **Important:** Make sure to check that the version is printed for `fasterq-dump`. It is part of [SRA-Toolkit](https://hpc.nih.gov/apps/sratoolkit.html). If this is the first time any of the SRA-Toolkit programs was executed on your system, it will expect a configuration file to exist. Kakapo tries to create one, but sometimes it can fail. To resolve the issue, if the version is not being printed, copy the parent path listed next to `fasterq-dump`, append `vdb-config --interactive` and run the resulting command. On my system, based on the output above I would copy `home/karolis/.local/share/kakapo/dependencies/sratoolkit.2.11.3-ubuntu64/bin/` and append `vdb-config --interactive`:
+    **Important:** Make sure to check that the version is printed for `fasterq-dump`. It is part of [SRA-Toolkit](https://hpc.nih.gov/apps/sratoolkit.html). If this is the first time any of the SRA-Toolkit programs was executed on your system, it will expect a configuration file to exist. Kakapo tries to create one, but sometimes it can fail. To resolve the issue, if the version is not being printed, copy the parent path listed next to `fasterq-dump`, append `vdb-config --interactive` and run the resulting command. On my system, based on the output above I would copy `home/karolis/.local/share/kakapo/dependencies/sratoolkit.2.11.3-ubuntu64/bin/` and append `vdb-config --interactive`:
 
    ```bash
    /home/karolis/.local/share/kakapo/dependencies/sratoolkit.2.11.3-ubuntu64/bin/vdb-config --interactive
    ```
 
-   You should see a blue configuration screen appear. Press *Tab* then *Return* to exit.
+    You should see a blue configuration screen appear. Press *Tab* then *Return* to exit.
 
-   Rerun the `kakapo --install-deps` command and see if the version is being printed now.
+    Rerun the `kakapo --install-deps` command and see if the version is being printed now.
 
 5. Kakapo is now installed and ready to use! If you experience any problems during the installation process, please open an [issue](https://github.com/karolisr/kakapo/issues) on GitHub, so I can investigate and fix the problem for everyone! (Thanks!)
