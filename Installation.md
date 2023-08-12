@@ -1,5 +1,3 @@
-# Installation
-
 ## System Requirements
 
 Before installing Kakapo, ensure that your system meets the following requirements:

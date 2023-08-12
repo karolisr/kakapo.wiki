@@ -1,5 +1,3 @@
-# Usage
-
 In order to run kakapo you will need to prepare a **project configuration file** and/or a **search strategies file**.
 
 1. The **project configuration file** ([template/example](https://github.com/karolisr/kakapo/blob/main/config_file_templates/kakapo_config_file_template.ini)) contains parameters specific to one analysis: whether or not to run certain parts of the analysis, list of SRA accessions, paths to FASTQ files, etc.
