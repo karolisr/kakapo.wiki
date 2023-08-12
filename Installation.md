@@ -101,6 +101,18 @@ sudo apt install pigz default-jre perl
    export PATH="$PATH:${HOME}/.local/bin"
    ```
 
+   On macOS there is an additional place where pip3 may place installed programs. The Python 3 interpreter (and pip3) shipped with macOS will use this directory:
+
+   ```bash
+   ${HOME}/Library/Python/3.X/bin
+   ```
+
+   You will have to replace the `X` in `3.X` with whatever version is shipped with macOS. If kakapo was installed there, you will have to add the line below to your `${HOME}/.bashrc` (for BASH) or `${HOME}/.zshrc` (for ZSH) file:
+
+   ```bash
+   export PATH="$PATH:${HOME}/Library/Python/3.X/bin"
+   ```
+
 4. Kakapo is now installed, but not quite ready to use. Kakapo can install additional dependencies on it's own. The dependencies will be installed to `${HOME}/.local/share/kakapo/dependencies` directory and will not interfere with or overwrite any of the software on your system. If you would like to only install those dependencies that cannot be found on your system, run this command:
 
    ```bash
