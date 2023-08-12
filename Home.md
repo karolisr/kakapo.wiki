@@ -1,4 +1,29 @@
+# kakapo [![Build Status](https://app.travis-ci.com/karolisr/kakapo.svg?branch=master)](https://app.travis-ci.com/karolisr/kakapo)
+
+Studies in many fields within life sciences increasingly rely on RNA sequencing (RNA-seq) data. As a result, RNA-seq datasets deposited to the NCBI Sequence Read Archive (SRA) are proliferating. In addition to serving as an archive for the original studies, these datasets present an opportunity for novel research.
+
+Kakapo is a pipeline that allows users to extract and assemble a specified gene or a protein family from any number of SRA accessions (or their own RNA-seq data). Kakapo identifies open reading frames in the assembled transcripts and annotates them using InterProScan. Additionally, raw reads can be filtered for ribosomal, plastid, and mitochondrial reads or reads belonging to non-target organisms (viral, bacterial, etc.)
+
+Kakapo can be flexibly employed to extract arbitrary loci, such as those commonly used for phylogenetic inference in systematics.
+
+A brief overview of kakapo from the Botany 2020 conference: [https://youtu.be/2D04DQlV6CA](https://youtu.be/2D04DQlV6CA)
+
+## Installation and Usage
+
 - [Installation](Installation)
-- [Usage](Usage)
-- [Project Configuration File](Project-Configuration-File)
-- [Search Strategies File](Search-Strategies-File)
+- [Usage Example](Usage-Example)
+  - [Project Configuration File](Project-Configuration-File)
+  - [Search Strategies File](Search-Strategies-File)
+
+## Workflow Overview
+
+1. Process RNA-seq reads
+2. Filter RNA-seq reads
+    1. Filter with Bowtie 2
+    2. Filter with Kraken 2
+3. Filtered Read Set: Alternative Stopping Point
+4. Produce BLAST databases for filtered RNA-seq reads
+5. Process query sequences
+6. Search for RNA-seq reads
+7. Targeted transcript assembly
+8. Transcript annotation
