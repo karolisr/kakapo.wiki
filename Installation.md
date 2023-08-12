@@ -1,15 +1,15 @@
 ## System Requirements
 
-Before installing Kakapo, ensure that your system meets the following requirements:
+Before installing `kakapo`, ensure that your system meets the following requirements:
 
 - **Operating System:** Linux, macOS, or Windows with [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install) installed
 - **Python:** 3.8 or later
 - **RAM:** Minimum 16 GB (32 GB or more recommended)
-- **Disk Space:** Kakapo downloads and processes files, as specified by user; while they will be stored in a compressed form, depending on the number of samples in your analysis, you may need hundreds of gigabytes of free disk space
+- **Disk Space:** `kakapo` downloads and processes files, as specified by user; while they will be stored in a compressed form, depending on the number of samples in your analysis, you may need hundreds of gigabytes of free disk space
 
-Kakapo was designed for machines running macOS or Linux, including the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install). If you choose to run Kakapo on Windows Subsystem for Linux, it is recommended that you use the latest Ubuntu distribution available on the [Microsoft store](https://apps.microsoft.com/store/detail/ubuntu/9PDXGNCFSCZV).
+`kakapo` was designed for machines running macOS or Linux, including the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install). If you choose to run `kakapo` on Windows Subsystem for Linux, it is recommended that you use the latest Ubuntu distribution available on the [Microsoft store](https://apps.microsoft.com/store/detail/ubuntu/9PDXGNCFSCZV).
 
-Kakapo supports Python 3 and does **not** work with Python 2. Please follow the sequence of _Preferred Installer Program_ `pip` commands listed below to install Kakapo. In case you have both Python 2 and Python 3 on your system, or if you are not certain whether you do, you may check whether you have a Python 3 version of `pip` by running the commands below:
+`kakapo` supports Python 3 and does **not** work with Python 2. Please follow the sequence of _Preferred Installer Program_ `pip` commands listed below to install `kakapo`. In case you have both Python 2 and Python 3 on your system, or if you are not certain whether you do, you may check whether you have a Python 3 version of `pip` by running the commands below:
 
 ```bash
 pip -V
@@ -33,7 +33,7 @@ In case none of the above commands work, you may not have `pip` installed. Follo
 
 ## Dependencies
 
-Kakapo can download most of the required dependencies on its own, however you will have to install **Java** (for Trimmomatic) and **Perl** (for Rcorrector) before running kakapo. Additionally, **gzip** is required, but will probably be installed on your system already. I highly recommend installing **pigz** as well as it will speed up compression steps by utilizing multiple CPU threads.
+`kakapo` can download most of the required dependencies on its own, however you will have to install **Java** (for Trimmomatic) and **Perl** (for Rcorrector) before running `kakapo`. Additionally, **gzip** is required, but will probably be installed on your system already. I highly recommend installing **pigz** as well as it will speed up compression steps by utilizing multiple CPU threads.
 
 On an Ubuntu system these dependencies can be installed by running:
 
@@ -46,21 +46,21 @@ sudo apt install pigz default-jre perl
 
 1. Open a terminal on your system.
 
-2. Install Kakapo directly from the GitHub repository by executing the following command:
+2. Install `kakapo` directly from the GitHub repository by executing the following command:
 
    ```bash
    pip install --user --upgrade git+https://github.com/karolisr/kakapo
    ```
 
-   The same command will also work to upgrade kakapo to the latest version in the future.
+   The same command will also work to upgrade `kakapo` to the latest version in the future.
 
-3. To check that kakapo was installed and that it is visible to the system by running:
+3. To check that `kakapo` was installed and that it is visible to the system by running:
 
    ```bash
    kakapo
    ```
 
-   You should see kakapo version and other information printed to the screen:
+   You should see `kakapo` version and other information printed to the screen:
 
    ```
    Kakapo version: 0.9.6
@@ -105,13 +105,13 @@ sudo apt install pigz default-jre perl
    ${HOME}/Library/Python/3.X/bin
    ```
 
-   You have to replace the `X` in `3.X` with your version (shipped with macOS). If kakapo was installed there, you also have to add the line below to your `${HOME}/.bashrc` (for BASH) or `${HOME}/.zshrc` (for ZSH) file:
+   You have to replace the `X` in `3.X` with your version (shipped with macOS). If `kakapo` was installed there, you also have to add the line below to your `${HOME}/.bashrc` (for BASH) or `${HOME}/.zshrc` (for ZSH) file:
 
    ```bash
    export PATH="$PATH:${HOME}/Library/Python/3.X/bin"
    ```
 
-4. Kakapo is now installed, but not quite ready to use. Kakapo can install additional dependencies on its own. The dependencies are installed to `${HOME}/.local/share/kakapo/dependencies` directory and should not interfere with other software on your computer. 
+4. `kakapo` is now installed, but not quite ready to use without its dependencies. It can install these additional dependencies on its own. They are installed in the directory `${HOME}/.local/share/kakapo/dependencies` and should not interfere with other software on your computer. 
 
     To only install those dependencies that cannot be currently found on your system, run this command:
 
@@ -119,13 +119,13 @@ sudo apt install pigz default-jre perl
    kakapo --install-deps
    ```
 
-    For reproducibility, you may wish kakapo to install _all_ dependencies, including those that you may already have. (This is useful and does not take much space, but it will possibly replicate some packages, which will also be installed in a local Kakapo folder.)
+    For reproducibility, you may wish `kakapo` to install _all_ dependencies, including those that you may already have. (This is useful and does not take much space, but it will possibly replicate some packages, which will also be installed in a local `kakapo` folder.)
 
    ```bash
    kakapo --force-deps --install-deps
    ```
 
-    **Note**, that the `--force-deps` option can also be used when _running_ (as opposed to installing) kakapo later to ensure that only the dependencies installed by kakapo are used by it. You can rerun `kakapo --install-deps` command at any point, with and/or without the `--force-deps` option to see which programs (their versions and paths) kakapo "sees" and will use. For example, on my system I see this output:
+    **Note**, that the `--force-deps` option can also be used when _running_ (as opposed to installing) `kakapo` later to ensure that only the dependencies installed by `kakapo` are used by it. You can rerun `kakapo --install-deps` command at any point, with and/or without the `--force-deps` option to see which programs (their versions and paths) `kakapo` "sees" and will use. For example, on my system I see this output:
 
    ```
    gzip is available: gzip 1.10 /usr/bin/gzip
@@ -146,7 +146,7 @@ sudo apt install pigz default-jre perl
    kakapolib is available: /home/karolis/SyncThing/python/kakapo/kakapo/utils/c/lib/kakapolib_linux_x86_64.so
    ```
 
-    **Important:** Make sure to check that the version is printed for `fasterq-dump`. It is part of [SRA-Toolkit](https://hpc.nih.gov/apps/sratoolkit.html). If this is the first time any of the SRA-Toolkit programs was executed on your system, it will expect a configuration file to exist. Kakapo tries to create one, but sometimes it can fail. To resolve the issue, if the version is not being printed, copy the parent path listed next to `fasterq-dump`, append `vdb-config --interactive` and run the resulting command. On my system, based on the output above I would copy `home/karolis/.local/share/kakapo/dependencies/sratoolkit.2.11.3-ubuntu64/bin/` and append `vdb-config --interactive`:
+    **Important:** Make sure to check that the version is printed for `fasterq-dump`. It is part of [SRA-Toolkit](https://hpc.nih.gov/apps/sratoolkit.html). If this is the first time any of the SRA-Toolkit programs was executed on your system, it will expect a configuration file to exist. `kakapo` tries to create one, but sometimes it can fail. To resolve the issue, if the version is not being printed, copy the parent path listed next to `fasterq-dump`, append `vdb-config --interactive` and run the resulting command. On my system, based on the output above I would copy `home/karolis/.local/share/kakapo/dependencies/sratoolkit.2.11.3-ubuntu64/bin/` and append `vdb-config --interactive`:
 
    ```bash
    /home/karolis/.local/share/kakapo/dependencies/sratoolkit.2.11.3-ubuntu64/bin/vdb-config --interactive
@@ -156,4 +156,4 @@ sudo apt install pigz default-jre perl
 
     Rerun the `kakapo --install-deps` command and see if the version is being printed now.
 
-5. Kakapo is now installed and ready to use! If you experience any problems during the installation process, please open an [issue](https://github.com/karolisr/kakapo/issues) on GitHub, so I can investigate and fix the problem for everyone! (Thanks!)
+5. `kakapo` is now installed and ready to use! If you experience any problems during the installation process, please open an [issue](https://github.com/karolisr/kakapo/issues) on GitHub, so I can investigate and fix the problem for everyone! (Thanks!)
