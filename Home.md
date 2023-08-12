@@ -19,8 +19,8 @@ A brief overview of kakapo from the Botany 2020 conference: [https://youtu.be/2D
 
 1. Process RNA-seq reads
 2. Filter RNA-seq reads
-    1. Filter with Bowtie 2
-    2. Filter with Kraken 2
+    1. Bowtie 2
+    2. Kraken 2
 3. Filtered Read Set: Alternative Stopping Point
 4. Produce BLAST databases for filtered RNA-seq reads
 5. Process query sequences
