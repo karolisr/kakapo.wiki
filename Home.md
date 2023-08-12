@@ -1,4 +1,4 @@
 - [Installation](Installation)
 - [Usage](Usage)
-  - [Project Configuration File](Project-Configuration-File)
-  - [Search Strategies File](Search-Strategies-File)
+- [Project Configuration File](Project-Configuration-File)
+- [Search Strategies File](Search-Strategies-File)
