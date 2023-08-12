@@ -5,11 +5,11 @@ Before installing Kakapo, ensure that your system meets the following requiremen
 - **Operating System:** Linux, macOS, or Windows with [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install) installed
 - **Python:** 3.8 or later
 - **RAM:** Minimum 16 GB (32 GB or more recommended)
-- **Disk Space:** Raw read files will be downloaded and processed, while they will be stored in a compressed form, depending on the number of samples in your analysis, you may need hundreds of gigabytes of free disk space.
+- **Disk Space:** Kakapo downloads and processes files, as specified by user; while they will be stored in a compressed form, depending on the number of samples in your analysis, you may need hundreds of gigabytes of free disk space
 
-Kakapo was designed for, and should work on, machines running macOS or Linux, including [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install). If you choose to run Kakapo on Windows Subsystem for Linux, I suggest using the latest Ubuntu distribution available on the [Microsoft store](https://apps.microsoft.com/store/detail/ubuntu/9PDXGNCFSCZV).
+Kakapo was designed for machines running macOS or Linux, including the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install). If you choose to run Kakapo on Windows Subsystem for Linux, it is recommended that you use the latest Ubuntu distribution available on the [Microsoft store](https://apps.microsoft.com/store/detail/ubuntu/9PDXGNCFSCZV).
 
-Kakapo supports Python 3 and will **not** work with Python 2. Use `pip` command below to install. In case you have both Python 2 and Python 3 on your system, or if you are not certain, make sure you have a Python 3 version of `pip` by running the commands below:
+Kakapo supports Python 3 and does **not** work with Python 2. Please follow the sequence of _Preferred Installer Program_ `pip` commands listed below to install Kakapo. In case you have both Python 2 and Python 3 on your system, or if you are not certain whether you do, you may check whether you have a Python 3 version of `pip` by running the commands below:
 
 ```bash
 pip -V
@@ -27,13 +27,13 @@ Otherwise you may try:
 pip3 -V
 ```
 
-If `pip3` command works but `pip` does not, replace `pip` with `pip3` in the installation steps.
+If `pip3` command works but `pip` does not, then please replace `pip` with `pip3` in the installation steps.
 
-In case none of the above commands work, you may not have `pip` installed. Follow the steps descibed [here](https://pip.pypa.io/en/stable/installation) to install it. Alternatively, one easy way to install `pip` is by installing [Conda or Miniconda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html).
+In case none of the above commands work, you may not have `pip` installed. Follow the steps described [here](https://pip.pypa.io/en/stable/installation) to install it. Alternatively, one easy way to install `pip` is by installing [Conda or Miniconda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html).
 
 ## Dependencies
 
-Kakapo can download most of the required dependencies on it's own, however you will have to install **Java** (for Trimmomatic) and **Perl** (for Rcorrector) before running kakapo. Additionally, **gzip** is required, but will probably be installed on your system already. I highly recommend installing **pigz** as well as it will speed up compression steps by utilizing multiple CPU threads.
+Kakapo can download most of the required dependencies on its own, however you will have to install **Java** (for Trimmomatic) and **Perl** (for Rcorrector) before running kakapo. Additionally, **gzip** is required, but will probably be installed on your system already. I highly recommend installing **pigz** as well as it will speed up compression steps by utilizing multiple CPU threads.
 
 On an Ubuntu system these dependencies can be installed by running:
 
@@ -46,7 +46,7 @@ sudo apt install pigz default-jre perl
 
 1. Open a terminal on your system.
 
-2. Install Kakapo directly from GitHub repository by executing the following command:
+2. Install Kakapo directly from the GitHub repository by executing the following command:
 
    ```bash
    pip install --user --upgrade git+https://github.com/karolisr/kakapo
@@ -87,43 +87,45 @@ sudo apt install pigz default-jre perl
      -h, --help           Print kakapo help information.
    ```
 
-   If you get an error, try running this:
+   If you get an error ("command not found"), try running this:
 
    ```bash
    ${HOME}/.local/bin/kakapo
    ```
 
-   If this command works, you will need to add the following line to the end of your `${HOME}/.bashrc` (for BASH) or `${HOME}/.zshrc` (for ZSH) file:
+   If this version of the command works, you will need to append the following line to your `${HOME}/.bashrc` (for BASH) or `${HOME}/.zshrc` (for ZSH) file:
 
    ```bash
    export PATH="$PATH:${HOME}/.local/bin"
    ```
 
-   On macOS there is an additional place where pip3 may place installed programs. The Python 3 interpreter (and pip3) shipped with macOS will use this directory:
+   On macOS there is an additional place where pip3 may place installed programs. The Python 3 interpreter (and pip3) shipped with macOS use this directory:
 
    ```bash
    ${HOME}/Library/Python/3.X/bin
    ```
 
-   You will have to replace the `X` in `3.X` with whatever version is shipped with macOS. If kakapo was installed there, you will have to add the line below to your `${HOME}/.bashrc` (for BASH) or `${HOME}/.zshrc` (for ZSH) file:
+   You have to replace the `X` in `3.X` with your version (shipped with macOS). If kakapo was installed there, you also have to add the line below to your `${HOME}/.bashrc` (for BASH) or `${HOME}/.zshrc` (for ZSH) file:
 
    ```bash
    export PATH="$PATH:${HOME}/Library/Python/3.X/bin"
    ```
 
-4. Kakapo is now installed, but not quite ready to use. Kakapo can install additional dependencies on it's own. The dependencies will be installed to `${HOME}/.local/share/kakapo/dependencies` directory and will not interfere with or overwrite any of the software on your system. If you would like to only install those dependencies that cannot be found on your system, run this command:
+4. Kakapo is now installed, but not quite ready to use. Kakapo can install additional dependencies on its own. The dependencies are installed to `${HOME}/.local/share/kakapo/dependencies` directory and should not interfere with other software on your computer. 
+
+To only install those dependencies that cannot be currently found on your system, run this command:
 
    ```bash
    kakapo --install-deps
    ```
 
-   For reproducibility, you may want kakapo to install all of the dependencies, including those that you may already have:
+   For reproducibility, you may wish kakapo to install _all_ dependencies, including those that you may already have. (This is useful and does not take much space, but it will possibly replicate some packages, which will also be installed in a local Kakapo folder.)
 
    ```bash
    kakapo --force-deps --install-deps
    ```
 
-   **Note**, that the `--force-deps` option can also be used when running kakapo later to ensure that only the dependencies installed by kakapo are actually used by kakapo. You can rerun `kakapo --install-deps` command at any point, with and/or without the `--force-deps` option to see which programs (their versions and paths) kakapo "sees" and will use. For example, on my system I see this output:
+   **Note**, that the `--force-deps` option can also be used when _running_ (as opposed to installing) kakapo later to ensure that only the dependencies installed by kakapo are used by it. You can rerun `kakapo --install-deps` command at any point, with and/or without the `--force-deps` option to see which programs (their versions and paths) kakapo "sees" and will use. For example, on my system I see this output:
 
    ```
    gzip is available: gzip 1.10 /usr/bin/gzip
@@ -154,4 +156,4 @@ sudo apt install pigz default-jre perl
 
    Rerun the `kakapo --install-deps` command and see if the version is being printed now.
 
-5. Kakapo is now installed and ready to use... hopefully. If you experience any problems installing dependencies, please open an [issue](https://github.com/karolisr/kakapo/issues) on GitHub. So I can investigate the problem.
+5. Kakapo is now installed and ready to use! If you experience any problems during the installation process, please open an [issue](https://github.com/karolisr/kakapo/issues) on GitHub, so I can investigate and fix the problem for everyone! (Thanks!)
