@@ -1,7 +1,6 @@
-## Section `[General]`
+## `[General]`
 
 ```ini
-[General]
 output_directory = /home/kakapo/kakapo-output
 project_name = kakapo-prj-01
 entrez_api_key = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -28,10 +27,9 @@ use_colors = Yes
 - `requery_after`: Do not search GenBank and/or Pfam if the search was performed already and the results are less than this many days old.
 - `use_colors`: if set to `Yes`, adds color to the log messages in the terminal, may not look great on light terminal backgrounds.
 
-## Section `[Target filters]`
+## `[Target filters]`
 
 ```ini
-[Target filters]
 allow_non_aug_start_codon = No
 allow_missing_start_codon = No
 allow_missing_stop_codon = No
@@ -43,58 +41,50 @@ allow_missing_stop_codon = No
 
 - `allow_missing_stop_codon`: annotate ORFs even if the stop codon is missing.
 
-## Section `[Query taxonomic group]`
+## `[Query taxonomic group]`
 
 ```ini
-[Query taxonomic group]
 plants
 ```
 
 The group your samples belong to. Although it is rare, Latin binomials of vastly different organisms may contain the same words. The purpose of this setting is to restrict the search space to a relatively broad taxonomic group in order to avoid ambiguity in name resolution. You may choose between `animals`, `archaea`, `bacteria`, `fungi`, `plants`, `viruses`. Alternatively, you may enter an NCBI TaxID for any taxon as long as all of your samples belong to it. You can look up NCBI TaxIDs [here](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi).
 
-## Section `[Target SRA accessions]`
+## `[Target SRA accessions]`
 
 ```ini
-[Target SRA accessions]
 SRR7829961
 SRR23214014
 ```
 
-## Section `[Target FASTQ files]`
+## `[Target FASTQ files]`
 
 ```ini
-[Target FASTQ files]
 pe_001 = /home/kakapo/kakapo-input/fastq/Solanum_chilense_sample1_R*.fastq.gz
 pe_002 = /home/kakapo/kakapo-input/fastq/Solanum_chilense_sample2_R*.fastq
 pe_003 = /home/kakapo/kakapo-input/fastq/Solanum_chilense_sample3_R*.fq.gz
-
 se_001 = /home/kakapo/kakapo-input/fastq/Solanum_chilense_sample4_R1.fastq.gz
 se_002 = /home/kakapo/kakapo-input/fastq/Solanum_chilense_sample5_R1.fastq
 se_003 = /home/kakapo/kakapo-input/fastq/Solanum_chilense_sample6_R1.fq
 ```
 
-## Section `[Target assemblies: FASTA files (DNA)]`
+## `[Target assemblies: FASTA files (DNA)]`
 
 ```ini
-[Target assemblies: FASTA files (DNA)]
 /home/kakapo/kakapo-input/assemblies/Matucana_madisoniorum_HBG13.fasta
 ```
 
-
-## Section `[Bowtie2 filter order]`
+## `[Bowtie2 filter order]`
 
 ```ini
-[Bowtie2 filter order]
 # cactus_virus_x = /home/kakapo/kakapo-input/reference_genomes/cactus_virus_x.fasta
 # plastid
 # mitochondrion
 # ...
 ```
 
-## Section `[Kraken2 filter order]`
+## `[Kraken2 filter order]`
 
 ```ini
-[Kraken2 filter order]
 # 16S_Silva132
 # 16S_Silva138
 # viral
@@ -104,11 +94,9 @@ se_003 = /home/kakapo/kakapo-input/fastq/Solanum_chilense_sample6_R1.fq
 # minikraken_8GB_2020-03-12
 ```
 
-## Section `[BLAST SRA/FASTQ]`
-
+## `[BLAST SRA/FASTQ]`
 
 ```ini
-[BLAST SRA/FASTQ]
 evalue = 1e-5
 max_hsps = 10000
 qcov_hsp_perc = 1
@@ -117,18 +105,15 @@ best_hit_score_edge = 0.25
 max_target_seqs = 1000000
 ```
 
-## Section `[BLAST assemblies]`
+## `[BLAST assemblies]`
 
 ```ini
-# If any of these settings are present in the
-# search strategies files, they will be overwritten
-# for each search strategy
-[BLAST assemblies]
 evalue = 1e-20
 max_hsps = 4
 qcov_hsp_perc = 70
 best_hit_overhang = 0.15
 best_hit_score_edge = 0.15
 max_target_seqs = 500
-
 ```
+
+If any of the settings in the `[BLAST assemblies]` section are found in the search strategies files, they will be overwritten for each search strategy.
