@@ -43,11 +43,16 @@ allow_missing_stop_codon = No
 
 - `allow_missing_stop_codon`: annotate ORFs even if the stop codon is missing.
 
+## Section `[Query taxonomic group]`
+
 ```ini
 [Query taxonomic group]
-# Choose between: animals, archaea, bacteria, fungi, plants, viruses
 plants
+```
 
+The group your samples belong to. Although it is rare, Latin binomials of vastly different organisms may contain the same words. The purpose of this setting is to restrict the search space to a relatively broad taxonomic group in order to avoid ambiguity in name resolution. You may choose between `animals`, `archaea`, `bacteria`, `fungi`, `plants`, `viruses`. Alternatively, you may enter an NCBI TaxID for any taxon as long as all of your samples belong to it. You can look up NCBI TaxIDs [here](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi).
+
+```ini
 [Target SRA accessions]
 # SRR7829961
 # SRR23214014
