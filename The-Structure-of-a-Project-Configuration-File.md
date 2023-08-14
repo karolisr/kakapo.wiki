@@ -1,41 +1,34 @@
-- `[General]`
-    - `output_directory`: a path to a directory where `kakapo` should place all of its output.
-    - `project_name`: a short (hopefully meaningful) name for the analysis. `kakapo` will create a subdirectory with this name where a bunch of project-specific output will be stored (log files, backups of the configuration files used, assembled sequences, etc): `[output_directory]/02-project-specific/[project_name]`.
-    - `entrez_api_key`: `kakapo` will make use of the public resources on GenBank. GenBank users are allowed 3 requests/second without an API key. With an API key, the limit is increased to 10 requests/second. You will need to generate the key here: <https://www.ncbi.nlm.nih.gov/account/settings>
-    - `run_rcorrector`: if set to `Yes`, the reads will be processed by Rcorrector.
-    - `run_inter_pro_scan`: if set to `Yes`, the translated CDS sequences found by `kakapo` will be submitted for functional annotation by InterProScan to <https://www.ebi.ac.uk/interpro/search/sequence>.
-    - `prepend_assembly_name_to_sequence_name`: if set to `Yes`, will prepend sample name to the assembled isoform names. The sample name is derived based on the type of input:
-        - SRA: GenBank metadata.
-        - FASTQ: file name.
-        - FASTA (user-provided assembly): file name.
-
-        if set to `No`, unaltered names produced by SPAdes will be used in `kakapo` output. I highly discourage setting this option to `No` when more than one sample is being analyzed.
-    - `kraken_2_confidence`: this should be set to a value between `0` and `1`. I find that a value of `0.20` works quite well. Higher confidence values will reduce the number of reads classified (filtered out), and lower values will increase it. See discussion [here](https://github.com/DerrickWood/kraken2/issues/265), for more guidance.
+## Section `[General]`
 
 ```ini
 [General]
 output_directory = /home/kakapo/kakapo-output
 project_name = kakapo-prj-01
-
-# If set to "Yes", may not look great on bright terminal backgrounds.
-use_colors = Yes
-
-# GenBank users are allowed 3 requests/second without an API key.
-# With an API key the limit is increased to 10 requests/second.
-# Generate the key here: https://www.ncbi.nlm.nih.gov/account/settings
 entrez_api_key = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-
 run_rcorrector = Yes
 run_inter_pro_scan = No
-
 prepend_assembly_name_to_sequence_name = Yes
 kraken_2_confidence = 0.20
-
-# Do not search GenBank and/or Pfam if the search was
-# performed already and the results are less than this
-# many days old.
 requery_after = 7
+use_colors = Yes
+```
 
+- `output_directory`: a path to a directory where `kakapo` should place all of its output.
+- `project_name`: a short (hopefully meaningful) name for the analysis. `kakapo` will create a subdirectory with this name where a bunch of project-specific output will be stored (log files, backups of the configuration files used, assembled sequences, etc): `[output_directory]/02-project-specific/[project_name]`.
+- `entrez_api_key`: `kakapo` will make use of the public resources on GenBank. GenBank users are allowed 3 requests/second without an API key. With an API key, the limit is increased to 10 requests/second. You will need to generate the key here: <https://www.ncbi.nlm.nih.gov/account/settings>
+- `run_rcorrector`: if set to `Yes`, the reads will be processed by Rcorrector.
+- `run_inter_pro_scan`: if set to `Yes`, the translated CDS sequences found by `kakapo` will be submitted for functional annotation by InterProScan to <https://www.ebi.ac.uk/interpro/search/sequence>.
+- `prepend_assembly_name_to_sequence_name`: if set to `Yes`, will prepend sample name to the assembled isoform names. The sample name is derived based on the type of input:
+    - SRA: GenBank metadata.
+    - FASTQ: file name.
+    - FASTA (user-provided assembly): file name.
+
+    if set to `No`, unaltered names produced by SPAdes will be used in `kakapo` output. I highly discourage setting this option to `No` when more than one sample is being analyzed.
+- `kraken_2_confidence`: this should be set to a value between `0` and `1`. I find that a value of `0.20` works quite well. Higher confidence values will reduce the number of reads classified (filtered out), and lower values will increase it. See discussion [here](https://github.com/DerrickWood/kraken2/issues/265), for more guidance.
+- `requery_after`: Do not search GenBank and/or Pfam if the search was performed already and the results are less than this many days old.
+- `use_colors`: if set to `Yes`, adds color to the log messages in the terminal, may not look great on light terminal backgrounds.
+
+```ini
 [Target filters]
 # Allow other start codons, in addition to AUG.
 # A set of appropriate start codons will be chosen
