@@ -61,13 +61,15 @@ A list of SRA accessions. One per line.
 ## `[Target FASTQ files]`
 
 ```ini
-pe_001 = /home/kakapo/kakapo-input/fastq/Solanum_chilense_sample1_R*.fastq.gz
-pe_002 = /home/kakapo/kakapo-input/fastq/Solanum_chilense_sample2_R*.fastq
-pe_003 = /home/kakapo/kakapo-input/fastq/Solanum_chilense_sample3_R*.fq.gz
-se_001 = /home/kakapo/kakapo-input/fastq/Solanum_chilense_sample4_R1.fastq.gz
-se_002 = /home/kakapo/kakapo-input/fastq/Solanum_chilense_sample5_R1.fastq
-se_003 = /home/kakapo/kakapo-input/fastq/Solanum_chilense_sample6_R1.fq
+/home/kakapo/kakapo-input/fastq/Solanum_chilense_sample1_R*.fastq.gz
+/home/kakapo/kakapo-input/fastq/Solanum_chilense_sample2_R*.fastq
+/home/kakapo/kakapo-input/fastq/Solanum_chilense_sample3_R*.fq.gz
+/home/kakapo/kakapo-input/fastq/Solanum_chilense_sample4_R1.fastq.gz
+/home/kakapo/kakapo-input/fastq/Solanum_chilense_sample5_R1.fastq
+/home/kakapo/kakapo-input/fastq/Solanum_chilense_sample6_R1.fq
 ```
+
+A list of FASTQ files, one entry per line. Can be gzip-compressed or not. For paired-end reads replace 1/2 or F/R with a `*`. Anything with `*` in the file name is treated as a paired-end set. File names without a `*` character will be treated as single-read (forward-read only) files even if the reverse reads are in the same directory.
 
 ## `[Target assemblies: FASTA files (DNA)]`
 
@@ -75,26 +77,31 @@ se_003 = /home/kakapo/kakapo-input/fastq/Solanum_chilense_sample6_R1.fq
 /home/kakapo/kakapo-input/assemblies/Matucana_madisoniorum_HBG13.fasta
 ```
 
+A list of FASTA files, one entry per line. If you already have a set of transcripts or any other set of sequences without introns (CDS, mRNA). `kakapo` will perform the gene search part of the pipeline and will output the transcripts matching the search parameters it finds together with the transcripts derived from raw reads.
+
 ## `[Bowtie2 filter order]`
 
 ```ini
-# cactus_virus_x = /home/kakapo/kakapo-input/reference_genomes/cactus_virus_x.fasta
-# plastid
-# mitochondrion
-# ...
+cactus_virus_x = /home/kakapo/kakapo-input/reference_genomes/cactus_virus_x.fasta
+plastid
+mitochondrion
 ```
+
+A list of FASTA files and/or keywords `plastid` and `mitochondrion`, one entry per line. For the keywords `plastid` and `mitochondrion`, `kakapo` will find the most closely related plastid or mitochondrial assembly on GenBank. Reads mapping to any of the entries listed here will be stored in subdirectories in the `output_directory`.
 
 ## `[Kraken2 filter order]`
 
 ```ini
-# 16S_Silva132
-# 16S_Silva138
-# viral
-# mitochondrion
-# plastid
-# mitochondrion_and_plastid
-# minikraken_8GB_2020-03-12
+16S_Silva132
+16S_Silva138
+viral
+mitochondrion
+plastid
+mitochondrion_and_plastid
+minikraken_8GB_2020-03-12
 ```
+
+A list of Kraken2 databases, one entry per line. `kakapo` will download a few smaller Kraken2 databases during the dependency installation process. You can place (or link) additional databases in the `~/.local/share/kakapo/kraken2_dbs` directory for them to be visible to `kakapo`. Reads classified by Kraken2 will be stored in subdirectories in the `output_directory`.
 
 ## `[BLAST SRA/FASTQ]`
 
