@@ -56,6 +56,8 @@ SRR7829961
 SRR23214014
 ```
 
+A list of SRA accessions. One per line.
+
 ## `[Target FASTQ files]`
 
 ```ini
