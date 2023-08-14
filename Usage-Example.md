@@ -1,4 +1,4 @@
-In order to run `kakapo` you will need to prepare a **project configuration file** and a **search strategies file**. The **search strategies file** is only required at the later stages of the pipeline, if you want `kakapo` to only process raw reads (Rcorrector, Trimmomatic, and filtering steps), the **search strategies file** is not required.
+In order to run `kakapo` you will need to prepare a **project configuration file** and a **search strategies file**. The **search strategies file** is only required at the later stages of the pipeline. If you want `kakapo` to only process raw reads (Rcorrector, Trimmomatic, and filtering steps), the **search strategies file** is not required.
 
 1. The **[Project Configuration File](Project-Configuration-File)** contains parameters specific to one analysis: whether or not to run certain parts of the analysis, a list of SRA accessions, paths to FASTQ files, etc.
 
