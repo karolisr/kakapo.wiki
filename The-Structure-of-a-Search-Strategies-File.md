@@ -1,9 +1,5 @@
 A search strategies file can contain one or more entries. Each search strategy entry consists of a section heading (marked by text in square brackets) and a set of `key = value` pairs in subsequent lines with various options describing what sequences `kakapo` will use to search for gene of interest.
 
-The example below contains two search strategies: one for the T2/S-Ribonuclease protein family and another for F-box domain containing proteins.
-
-# nucleus, plastid, mitochondrion
-# Note: use nucleus for non-eukaryotes.
 - **`organelle`**: possible values are `nucleus`, `plastid`, `mitochondrion`. Note: use `nucleus` for non-eukaryotes.
 - **`min_query_length`**: minimum **amino acid** sequence length for `kakapo` to treat the query sequences as acceptable.
 - **`max_query_length`**: maximum **amino acid** sequence length for `kakapo` to treat the query sequences as acceptable.
@@ -11,6 +7,7 @@ The example below contains two search strategies: one for the T2/S-Ribonuclease 
 - **`min_target_orf_length`**: minimum **nucleotide** sequence length for `kakapo` to treat the target ORF as acceptable.
 - **`max_target_orf_length`**: maximum **nucleotide** sequence length for `kakapo` to treat the target ORF as acceptable.
 
+The example below contains two search strategies: one for the T2/S-Ribonuclease protein family and another for F-box domain containing proteins.
 
 ```ini
 [T2-RNases]
