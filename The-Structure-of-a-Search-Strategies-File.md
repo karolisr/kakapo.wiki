@@ -1,17 +1,28 @@
-```ini
-[T2-RNases]
+A search strategies file can contain one or more entries. Each search strategy entry consists of a section heading (marked by text in square brackets) and a set of `key = value` pairs in subsequent lines with various options describing what sequences `kakapo` will use to search for gene of interest.
+
+The example below contains two search strategies: one for the T2/S-Ribonuclease protein family and another for F-box domain containing proteins.
+
 # nucleus, plastid, mitochondrion
 # Note: use nucleus for non-eukaryotes.
+- **`organelle`**: possible values are `nucleus`, `plastid`, `mitochondrion`. Note: use `nucleus` for non-eukaryotes.
+- **`min_query_length`**: minimum **amino acid** sequence length for `kakapo` to treat the query sequences as acceptable.
+- **`max_query_length`**: maximum **amino acid** sequence length for `kakapo` to treat the query sequences as acceptable.
+- **`max_query_identity`**: a value between 0 and 1. `kakapo` will consolidate the user-provided and downloaded query sequences and will dereplicate the set using vsearch so that no two sequences in the resulting set have a pairwise identity above this threshold. This is an easy way to speed up BLAST/vsearch as similar query sequences will return most of the same hits.
+- **`min_target_orf_length`**: minimum **nucleotide** sequence length for `kakapo` to treat the target ORF as acceptable.
+- **`max_target_orf_length`**: maximum **nucleotide** sequence length for `kakapo` to treat the target ORF as acceptable.
+
+
+```ini
+[T2-RNases]
 organelle = nucleus
 
-# Length in Amino Acids
 min_query_length = 175
 max_query_length = 350
 
-max_query_identity = 0.80
+max_query_identity = 0.50
 
 # Length in Nucleotides
-min_target_orf_length = 500
+min_target_orf_length = 570
 max_target_orf_length = 1200
 
 # BLAST assemblies
@@ -24,17 +35,21 @@ max_target_seqs = 500
 
 # Pfam families
 pfam_families =
+    GO:0033897
+    PF00445
 
 # NCBI protein accessions
 ncbi_accessions_aa =
+    BBF40895.1
+    GER25982.1
+    NP_563941.1
 
 # NCBI Entrez search queries
 entrez_search_queries = ("Ribonuclease T2"[Title] OR "RNase T2"[Title] OR "S-RNase"[Title]) AND (200[SLEN]:350[SLEN]) AND Eudicots[Organism] NOT (partial OR putative OR predicted OR "binding protein" OR thioredoxin)
 
 # FASTA files (Amino Acid)
-fasta_files_aa = input/T2-RNases.fasta
+fasta_files_aa =
 
-# -----------------------------------------------------------------------------
 
 [F-boxes]
 # nucleus, plastid, mitochondrion
@@ -45,10 +60,10 @@ organelle = nucleus
 min_query_length = 340
 max_query_length = 450
 
-max_query_identity = 0.99
+max_query_identity = 0.50
 
 # Length in Nucleotides
-min_target_orf_length = 800
+min_target_orf_length = 900
 max_target_orf_length = 1500
 
 # BLAST assemblies
@@ -64,232 +79,13 @@ pfam_families =
 
 # NCBI protein accessions
 ncbi_accessions_aa =
+    AHX39353.1
+    ADZ76518.1
+    ADZ74123.1
 
 # NCBI Entrez search queries
 entrez_search_queries = ("S-locus F-box" OR "S locus F-box" OR "S-haplotype-specific" OR "SLF" OR "SLFL" OR "SFB" OR "SFBB") AND (340[SLEN]:450[SLEN]) AND eudicotyledons[Organism] NOT (predicted[Title] OR partial OR putative OR hypothetical OR "non-S")
 
 # FASTA files (Amino Acid)
-fasta_files_aa = input/F-boxes.fasta
-
-# -----------------------------------------------------------------------------
-
-[RubisCO-SSU]
-# nucleus, plastid, mitochondrion
-# Note: use nucleus for non-eukaryotes.
-organelle = nucleus
-
-# Length in Amino Acids
-min_query_length = 150
-max_query_length = 200
-
-max_query_identity = 0.80
-
-# Length in Nucleotides
-min_target_orf_length = 500
-max_target_orf_length = 600
-
-# BLAST assemblies
-evalue = 1e-20
-max_hsps = 4
-qcov_hsp_perc = 70
-best_hit_overhang = 0.15
-best_hit_score_edge = 0.15
-max_target_seqs = 500
-
-# Pfam families
-pfam_families =
-
-# NCBI protein accessions
-ncbi_accessions_aa =
-
-# NCBI Entrez search queries
-entrez_search_queries =
-
-# FASTA files (Amino Acid)
-fasta_files_aa = input/rubisco_ssu.fasta
-
-# -----------------------------------------------------------------------------
-
-[Elong-factor-1-alpha]
-# nucleus, plastid, mitochondrion
-# Note: use nucleus for non-eukaryotes.
-organelle = nucleus
-
-# Length in Amino Acids
-min_query_length = 430
-max_query_length = 460
-
-max_query_identity = 0.80
-
-# Length in Nucleotides
-min_target_orf_length = 1250
-max_target_orf_length = 1400
-
-# BLAST assemblies
-evalue = 1e-20
-max_hsps = 4
-qcov_hsp_perc = 70
-best_hit_overhang = 0.15
-best_hit_score_edge = 0.15
-max_target_seqs = 500
-
-# Pfam families
-pfam_families =
-
-# NCBI protein accessions
-ncbi_accessions_aa =
-
-# NCBI Entrez search queries
-entrez_search_queries =
-
-# FASTA files (Amino Acid)
-fasta_files_aa = input/elong_factor_1_alpha.fasta
-
-# -----------------------------------------------------------------------------
-
-[Alpha-tubulin]
-# nucleus, plastid, mitochondrion
-# Note: use nucleus for non-eukaryotes.
-organelle = nucleus
-
-# Length in Amino Acids
-min_query_length = 430
-max_query_length = 460
-
-max_query_identity = 0.80
-
-# Length in Nucleotides
-min_target_orf_length = 1250
-max_target_orf_length = 1400
-
-# BLAST assemblies
-evalue = 1e-20
-max_hsps = 4
-qcov_hsp_perc = 70
-best_hit_overhang = 0.15
-best_hit_score_edge = 0.15
-max_target_seqs = 500
-
-# Pfam families
-pfam_families =
-
-# NCBI protein accessions
-ncbi_accessions_aa =
-
-# NCBI Entrez search queries
-entrez_search_queries =
-
-# FASTA files (Amino Acid)
-fasta_files_aa = input/alpha_tubulin.fasta
-
-# -----------------------------------------------------------------------------
-
-[Actin]
-# nucleus, plastid, mitochondrion
-# Note: use nucleus for non-eukaryotes.
-organelle = nucleus
-
-# Length in Amino Acids
-min_query_length = 350
-max_query_length = 390
-
-max_query_identity = 0.80
-
-# Length in Nucleotides
-min_target_orf_length = 1050
-max_target_orf_length = 1200
-
-# BLAST assemblies
-evalue = 1e-20
-max_hsps = 4
-qcov_hsp_perc = 70
-best_hit_overhang = 0.15
-best_hit_score_edge = 0.15
-max_target_seqs = 500
-
-# Pfam families
-pfam_families =
-
-# NCBI protein accessions
-ncbi_accessions_aa =
-
-# NCBI Entrez search queries
-entrez_search_queries =
-
-# FASTA files (Amino Acid)
-fasta_files_aa = input/actin.fasta
-
-# -----------------------------------------------------------------------------
-
-[GLO]
-# nucleus, plastid, mitochondrion
-# Note: use nucleus for non-eukaryotes.
-organelle = nucleus
-
-# Length in Amino Acids
-min_query_length = 180
-max_query_length = 220
-
-max_query_identity = 0.95
-
-# Length in Nucleotides
-min_target_orf_length = 500
-max_target_orf_length = 900
-
-# BLAST assemblies
-evalue = 1e-20
-max_hsps = 4
-qcov_hsp_perc = 80
-best_hit_overhang = 0.2
-best_hit_score_edge = 0.1
-max_target_seqs = 500
-
-# Pfam families
-pfam_families =
-
-# NCBI protein accessions
-ncbi_accessions_aa =
-
-# NCBI Entrez search queries
-entrez_search_queries =
-
-# FASTA files (Amino Acid)
-fasta_files_aa = input/GLO.fasta
-
-# -----------------------------------------------------------------------------
-
-[CYP]
-# nucleus, plastid, mitochondrion
-# Note: use nucleus for non-eukaryotes.
-organelle = nucleus
-
-# Length in Amino Acids
-min_query_length = 340
-max_query_length = 600
-
-max_query_identity = 0.95
-
-# Length in Nucleotides
-min_target_orf_length = 1000
-max_target_orf_length = 2000
-
-# BLAST assemblies
-evalue = 1e-20
-max_hsps = 4
-qcov_hsp_perc = 80
-best_hit_overhang = 0.2
-best_hit_score_edge = 0.1
-max_target_seqs = 500
-
-# Pfam families
-pfam_families =
-
-# NCBI protein accessions
-ncbi_accessions_aa =
-
-# NCBI Entrez search queries
-entrez_search_queries =
-
-# FASTA files (Amino Acid)
-fasta_files_aa = input/CYP.fasta
+fasta_files_aa =
 ```
