@@ -114,6 +114,8 @@ best_hit_score_edge = 0.25
 max_target_seqs = 1000000
 ```
 
+BLAST parameters for searching RNA-Seq reads matching the query.
+
 ## `[BLAST assemblies]`
 
 ```ini
@@ -125,4 +127,4 @@ best_hit_score_edge = 0.15
 max_target_seqs = 500
 ```
 
-If any of the settings in the `[BLAST assemblies]` section are found in the search strategies files, they will be overwritten for each search strategy.
+BLAST parameters for searching assembled transcripts matching the query. Settings in this section can be overridden in a search strategies file; each search strategy can have its own settings.
