@@ -13,8 +13,8 @@ Studies in many fields within life sciences increasingly rely on RNA sequencing 
 
 - [Installation](Installation)
 - [Usage](Usage)
-  - [Project Configuration File](Project-Configuration-File)
-  - [Search Strategies File](Search-Strategies-File)
+  - [The Structure of a Project Configuration File](The-Structure-of-a-Project-Configuration-File)
+  - [The Structure of a Search Strategies File](The-Structure-of-a-Search-Strategies-File)
 
 ## Workflow Overview
 
