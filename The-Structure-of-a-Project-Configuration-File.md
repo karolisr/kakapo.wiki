@@ -28,25 +28,22 @@ use_colors = Yes
 - `requery_after`: Do not search GenBank and/or Pfam if the search was performed already and the results are less than this many days old.
 - `use_colors`: if set to `Yes`, adds color to the log messages in the terminal, may not look great on light terminal backgrounds.
 
+## Section `[Target filters]`
+
 ```ini
 [Target filters]
-# Allow other start codons, in addition to AUG.
-# A set of appropriate start codons will be chosen
-# using GenBank taxonomical classification.
-#
-# If allow_non_aug_start_codon is set to No,
-# allow_missing_start_codon will have no effect
 allow_non_aug_start_codon = No
-
-# Annotate ORFs even if the start codon is missing.
-#
-# For allow_missing_start_codon to have any effect,
-# allow_non_aug_start_codon must be set to Yes
 allow_missing_start_codon = No
-
-# Annotate ORFs even if the stop codon is missing.
 allow_missing_stop_codon = No
+```
 
+- `allow_non_aug_start_codon`: allow other start codons, in addition to `AUG`. A set of appropriate start codons will be chosen using GenBank taxonomical classification. If `allow_non_aug_start_codon` is set to `No`, `allow_missing_start_codon` will have no effect.
+
+- `allow_missing_start_codon`: annotate ORFs even if the start codon is missing. For `allow_missing_start_codon` to have any effect, `allow_non_aug_start_codon` must be set to `Yes`.
+
+- `allow_missing_stop_codon`: annotate ORFs even if the stop codon is missing.
+
+```ini
 [Query taxonomic group]
 # Choose between: animals, archaea, bacteria, fungi, plants, viruses
 plants
