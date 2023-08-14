@@ -12,7 +12,7 @@ Studies in many fields within life sciences increasingly rely on RNA sequencing 
 ## Installation and Usage
 
 - [Installation](Installation)
-- [Usage Example](Usage-Example)
+- [Usage](Usage)
   - [Project Configuration File](Project-Configuration-File)
   - [Search Strategies File](Search-Strategies-File)
 
