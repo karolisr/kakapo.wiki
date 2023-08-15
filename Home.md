@@ -15,6 +15,7 @@ Studies in many fields within life sciences increasingly rely on RNA sequencing 
 - [Usage](Usage)
   - [The Structure of a Project Configuration File](The-Structure-of-a-Project-Configuration-File)
   - [The Structure of a Search Strategies File](The-Structure-of-a-Search-Strategies-File)
+  - [Example Input Files](https://github.com/karolisr/kakapo-example)
 
 ## Workflow Overview
 
