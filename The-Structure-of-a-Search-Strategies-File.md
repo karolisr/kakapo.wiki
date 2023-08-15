@@ -12,16 +12,19 @@ A search strategies file can contain one or more entries. Each search strategy e
 - **`entrez_search_queries`**: any [Entrez search query](https://www.ncbi.nlm.nih.gov/books/NBK3837/#_EntrezHelp_Entrez_Searching_Options_).
 - **`fasta_files_aa`**: a path to a FASTA file with one or more amino acid sequences.
 
-The example below contains two search strategies: one for the T2/S-Ribonuclease protein family and another for F-box domain containing proteins.
+The example below contains three search strategies: one for the T2/S-Ribonuclease protein family, S-locus associated F-box domain-containing proteins, and Elongation factor-1 alpha (EF-1α).
 
 ```ini
 [T2-RNases]
+# nucleus, plastid, mitochondrion
+# Note: use nucleus for non-eukaryotes.
 organelle = nucleus
 
+# Length in Amino Acids
 min_query_length = 175
 max_query_length = 350
 
-max_query_identity = 0.50
+max_query_identity = 0.80
 
 # Length in Nucleotides
 min_target_orf_length = 570
@@ -37,19 +40,18 @@ max_target_seqs = 500
 
 # Pfam families
 pfam_families =
+    ; t2-ribonucleases
     PF00445
 
 # NCBI protein accessions
 ncbi_accessions_aa =
-    BBF40895.1
-    GER25982.1
-    NP_563941.1
 
 # NCBI Entrez search queries
+# T2-type ribonucleases
 entrez_search_queries = ("Ribonuclease T2"[Title] OR "RNase T2"[Title] OR "S-RNase"[Title]) AND (200[SLEN]:350[SLEN]) AND Eudicots[Organism] NOT (partial OR putative OR predicted OR "binding protein" OR thioredoxin)
 
 # FASTA files (Amino Acid)
-fasta_files_aa =
+fasta_files_aa = input/T2-RNases.fasta
 
 
 [F-boxes]
@@ -61,7 +63,7 @@ organelle = nucleus
 min_query_length = 340
 max_query_length = 450
 
-max_query_identity = 0.50
+max_query_identity = 0.99
 
 # Length in Nucleotides
 min_target_orf_length = 900
@@ -80,13 +82,47 @@ pfam_families =
 
 # NCBI protein accessions
 ncbi_accessions_aa =
-    AHX39353.1
-    ADZ76518.1
-    ADZ74123.1
 
 # NCBI Entrez search queries
 entrez_search_queries = ("S-locus F-box" OR "S locus F-box" OR "S-haplotype-specific" OR "SLF" OR "SLFL" OR "SFB" OR "SFBB") AND (340[SLEN]:450[SLEN]) AND eudicotyledons[Organism] NOT (predicted[Title] OR partial OR putative OR hypothetical OR "non-S")
 
 # FASTA files (Amino Acid)
-fasta_files_aa =
+fasta_files_aa = input/F-boxes.fasta
+
+
+[Elong-factor-1-alpha]
+# nucleus, plastid, mitochondrion
+# Note: use nucleus for non-eukaryotes.
+organelle = nucleus
+
+# Length in Amino Acids
+min_query_length = 430
+max_query_length = 460
+
+max_query_identity = 0.80
+
+# Length in Nucleotides
+min_target_orf_length = 1250
+max_target_orf_length = 1400
+
+# BLAST assemblies
+evalue = 1e-20
+max_hsps = 4
+qcov_hsp_perc = 70
+best_hit_overhang = 0.15
+best_hit_score_edge = 0.15
+max_target_seqs = 500
+
+# Pfam families
+pfam_families =
+
+# NCBI protein accessions
+ncbi_accessions_aa =
+
+# NCBI Entrez search queries
+# T2-type ribonucleases
+entrez_search_queries =
+
+# FASTA files (Amino Acid)
+fasta_files_aa = input/elong_factor_1_alpha.fasta
 ```
