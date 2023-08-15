@@ -1,4 +1,4 @@
-A search strategies file can contain one or more entries. Each search strategy entry consists of a section heading (marked by text in square brackets) and a set of `key = value` pairs in subsequent lines with various options describing what sequences `kakapo` will use to search for the gene of interest. Note that comments in the `.ini` file used by `kakapo` may begin with the `;` or `#` characters.
+A search strategies file can contain one or more entries. Each search strategy entry consists of a section heading (marked by text in square brackets) and a set of `key = value` pairs in subsequent lines with various options describing what sequences `kakapo` will use to search for the gene of interest. Note that comments in the `.ini` files used by `kakapo` may begin with the `;` or `#` characters.
 
 - **`organelle`**: possible values are `nucleus`, `plastid`, `mitochondrion`. Note: use `nucleus` for non-eukaryotes.
 - **`min_query_length`**: minimum **amino acid** sequence length for `kakapo` to treat the query sequences as acceptable.
