@@ -12,19 +12,19 @@ requery_after = 7
 use_colors = Yes
 ```
 
-- **`output_directory`**: a path to a directory where `kakapo` should place all of its output.
-- **`project_name`**: a short (hopefully meaningful) name for the analysis. `kakapo` will create a subdirectory with this name where a bunch of project-specific output will be stored (log files, backups of the configuration files used, assembled sequences, etc): `[output_directory]/02-project-specific/[project_name]`.
-- **`entrez_api_key`**: `kakapo` will make use of the public resources on GenBank. GenBank users are allowed 3 requests/second without an API key. With an API key, the limit is increased to 10 requests/second. You will need to generate the key here: <https://www.ncbi.nlm.nih.gov/account/settings>
-- **`run_rcorrector`**: if set to `Yes`, the reads will be processed by Rcorrector.
-- **`run_inter_pro_scan`**: if set to `Yes`, the translated CDS sequences found by `kakapo` will be submitted for functional annotation by InterProScan to <https://www.ebi.ac.uk/interpro/search/sequence>.
-- **`prepend_assembly_name_to_sequence_name`**: if set to `Yes`, will prepend sample name to the assembled isoform names. The sample name is derived based on the type of input:
+- **`output_directory`**: a path to a directory where `kakapo` places all of its output. 
+- **`project_name`**: a short name for the analysis. `kakapo` creates a subdirectory with this name where a number of project-specific output files are stored (log files, backups of the configuration files used, assembled sequences, etc): `[output_directory]/02-project-specific/[project_name]`. A well-chosen name could significantly help with future data management.
+- **`entrez_api_key`**: `kakapo` uses GenBank, whose users are allowed 3 requests per second without an API key. With an API key, the limit is increased to 10 requests/second. To obtain your key, go here: <https://www.ncbi.nlm.nih.gov/account/settings>
+- **`run_rcorrector`**: if set to `Yes`, the reads are processed by Rcorrector.
+- **`run_inter_pro_scan`**: if set to `Yes`, the translated CDS sequences found by `kakapo` are submitted for functional annotation by InterProScan to <https://www.ebi.ac.uk/interpro/search/sequence>.
+- **`prepend_assembly_name_to_sequence_name`**: if set to `Yes`, prepends sample name to the assembled isoform names. The sample name is derived based on the type of input:
     - SRA: GenBank metadata.
     - FASTQ: file name.
     - FASTA (user-provided assembly): file name.
 
-    if set to `No`, unaltered names produced by SPAdes will be used in `kakapo` output. I highly discourage setting this option to `No` when more than one sample is being analyzed.
-- **`kraken_2_confidence`**: this should be set to a value between `0` and `1`. I find that a value of `0.20` works quite well. Higher confidence values will reduce the number of reads classified (filtered out), and lower values will increase it. See discussion [here](https://github.com/DerrickWood/kraken2/issues/265), for more guidance.
-- **`requery_after`**: Do not search GenBank and/or Pfam if the search was performed already and the results are less than this many days old.
+    if set to `No`, unaltered names produced by SPAdes are used in `kakapo` output. (Users are highly discouraged from setting this option to `No` when more than one sample is being analyzed.)
+- **`kraken_2_confidence`**: value set between `0` and `1`. I find that a value of `0.20` works quite well. Higher values reduce the number of reads classified (filtered out), and lower values increase filtered reads. See helpful discussion [here](https://github.com/DerrickWood/kraken2/issues/265), for additional guidance.
+- **`requery_after`**: Numeric value used to tell 'kakapo' not to re-query GenBank and/or Pfam, if search was previously performed already, and the results are less than this many days old.
 - **`use_colors`**: if set to `Yes`, adds color to the log messages in the terminal, may not look great on light terminal backgrounds.
 
 ## `[Target filters]`
@@ -35,7 +35,7 @@ allow_missing_start_codon = No
 allow_missing_stop_codon = No
 ```
 
-- **`allow_non_aug_start_codon`**: allow other start codons, in addition to `AUG`. A set of appropriate start codons will be chosen using GenBank taxonomical classification. If `allow_non_aug_start_codon` is set to `No`, `allow_missing_start_codon` will have no effect.
+- **`allow_non_aug_start_codon`**: allow other start codons, in addition to `AUG`. A set of appropriate start codons are chosen using GenBank taxonomical classification. If `allow_non_aug_start_codon` is set to `No`, `allow_missing_start_codon` has no effect.
 
 - **`allow_missing_start_codon`**: annotate ORFs even if the start codon is missing. For `allow_missing_start_codon` to have any effect, `allow_non_aug_start_codon` must be set to `Yes`.
 
@@ -69,7 +69,7 @@ A list of SRA accessions. One per line.
 /home/kakapo/kakapo-input/fastq/Solanum_chilense_sample6_R1.fq
 ```
 
-A list of FASTQ files, one entry per line. Can be gzip-compressed or not. For paired-end reads replace 1/2 or F/R with a `*`. Anything with `*` in the file name is treated as a paired-end set. File names without a `*` character will be treated as single-read (forward-read only) files even if the reverse reads are in the same directory.
+A list of FASTQ files, one entry per line. Can be gzip-compressed or not. For paired-end reads replace 1/2 or F/R with a `*`. Anything with `*` in the file name is treated as a paired-end set. File names without a `*` character are treated as single-read (forward-read only) files, even if the reverse reads are in the same directory.
 
 ## `[Target assemblies: FASTA files (DNA)]`
 
@@ -87,7 +87,7 @@ plastid
 mitochondrion
 ```
 
-A list of FASTA files and/or keywords `plastid` and `mitochondrion`, one entry per line. For the keywords `plastid` and `mitochondrion`, `kakapo` will find the most closely related plastid or mitochondrial assembly on GenBank. Reads mapping to any of the entries listed here will be stored in subdirectories in the `output_directory`.
+A list of FASTA files and/or keywords `plastid` and `mitochondrion`, one entry per line. For the keywords `plastid` and `mitochondrion`, `kakapo` finds the most closely related plastid or mitochondrial assembly on GenBank. Reads mapping to any of the entries listed here are stored in subdirectories in the `output_directory`.
 
 ## `[Kraken2 filter order]`
 
