@@ -6,6 +6,7 @@ A search strategies file can contain one or more entries. Each search strategy e
 - **`max_query_identity`**: a value between 0 and 1. `kakapo` will consolidate the user-provided and downloaded query sequences and will dereplicate the set using vsearch so that no two sequences in the resulting set have a pairwise identity above this threshold. This is an easy way to speed up BLAST/vsearch as similar query sequences will return most of the same hits.
 - **`min_target_orf_length`**: minimum **nucleotide** sequence length for `kakapo` to treat the target ORF as acceptable.
 - **`max_target_orf_length`**: maximum **nucleotide** sequence length for `kakapo` to treat the target ORF as acceptable.
+- **`evalue`**, **`max_hsps`**, **`qcov_hsp_perc`**, **`best_hit_overhang`**, **`best_hit_score_edge`**, **`max_target_seqs`**: BLAST parameters for searching assembled transcripts matching this search strategy. These six settings (if present) override the ones in the project configuration file, section `[BLAST assemblies]`.
 
 The example below contains two search strategies: one for the T2/S-Ribonuclease protein family and another for F-box domain containing proteins.
 
