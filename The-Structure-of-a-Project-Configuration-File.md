@@ -71,6 +71,17 @@ A list of SRA accessions. One per line.
 
 A list of FASTQ files, one entry per line. Can be gzip-compressed or not. For paired-end reads replace 1/2 or F/R with a `*`. Anything with `*` in the file name is treated as a paired-end set. File names without a `*` character are treated as single-read (forward-read only) files, even if the reverse reads are in the same directory.
 
+**Important**: File names are parsed as `Latin_binomial_sampleid_readinfo.extension`. If your files do not follow this format, you may enter a species name with a colon `:` before the path:
+
+```ini
+Solanum chilense:/home/kakapo/kakapo-input/fastq/sample1_R*.fastq.gz
+Solanum chilense:/home/kakapo/kakapo-input/fastq/sample2_R*.fastq
+Solanum chilense:/home/kakapo/kakapo-input/fastq/sample3_R*.fq.gz
+Solanum chilense:/home/kakapo/kakapo-input/fastq/sample4_R1.fastq.gz
+Solanum chilense:/home/kakapo/kakapo-input/fastq/sample5_R1.fastq
+Solanum chilense:/home/kakapo/kakapo-input/fastq/sample6_R1.fq
+```
+
 ## `[Target assemblies: FASTA files (DNA)]`
 
 ```ini
