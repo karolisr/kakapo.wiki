@@ -7,6 +7,10 @@ A search strategies file can contain one or more entries. Each search strategy e
 - **`min_target_orf_length`**: minimum **nucleotide** sequence length for `kakapo` to treat the target ORF as acceptable.
 - **`max_target_orf_length`**: maximum **nucleotide** sequence length for `kakapo` to treat the target ORF as acceptable.
 - **`evalue`**, **`max_hsps`**, **`qcov_hsp_perc`**, **`best_hit_overhang`**, **`best_hit_score_edge`**, **`max_target_seqs`**: BLAST parameters for searching assembled transcripts matching this search strategy. These six settings (if present) override the ones in the project configuration file, section `[BLAST assemblies]`.
+- **`pfam_families`**: zero or more [Pfam accessions](https://www.ebi.ac.uk/interpro/entry/pfam). One per line, need to be indented by four spaces.
+- **`ncbi_accessions_aa`**: zero or more [NCBI Protein accessions](https://www.ncbi.nlm.nih.gov/protein). One per line, need to be indented by four spaces.
+- **`entrez_search_queries`**: any [Entrez search query](https://www.ncbi.nlm.nih.gov/books/NBK3837/#_EntrezHelp_Entrez_Searching_Options_).
+- **`fasta_files_aa`**: a path to a FASTA file with one or more amino acid sequences.
 
 The example below contains two search strategies: one for the T2/S-Ribonuclease protein family and another for F-box domain containing proteins.
 
@@ -33,7 +37,6 @@ max_target_seqs = 500
 
 # Pfam families
 pfam_families =
-    GO:0033897
     PF00445
 
 # NCBI protein accessions
