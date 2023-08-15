@@ -14,7 +14,7 @@ use_colors = Yes
 
 - **`output_directory`**: a path to a directory where `kakapo` places all of its output. 
 - **`project_name`**: a short name for the analysis. `kakapo` creates a subdirectory with this name where a number of project-specific output files are stored (log files, backups of the configuration files used, assembled sequences, etc): `[output_directory]/02-project-specific/[project_name]`. A well-chosen name could significantly help with future data management.
-- **`entrez_api_key`**: `kakapo` uses GenBank, whose users are allowed 3 requests per second without an API key. With an API key, the limit is increased to 10 requests/second. To obtain your key, go here: <https://www.ncbi.nlm.nih.gov/account/settings>
+- **`entrez_api_key`**: This field is **required**. `kakapo` uses GenBank, whose users are allowed 3 requests per second without an API key. With an API key, the limit is increased to 10 requests/second. To obtain your key, go here: <https://www.ncbi.nlm.nih.gov/account/settings>
 - **`run_rcorrector`**: if set to `Yes`, the reads are processed by Rcorrector.
 - **`run_inter_pro_scan`**: if set to `Yes`, the translated CDS sequences found by `kakapo` are submitted for functional annotation by InterProScan to <https://www.ebi.ac.uk/interpro/search/sequence>.
 - **`prepend_assembly_name_to_sequence_name`**: if set to `Yes`, prepends sample name to the assembled isoform names. The sample name is derived based on the type of input:
