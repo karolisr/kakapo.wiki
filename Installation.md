@@ -3,7 +3,7 @@
 Before installing `kakapo`, ensure that your system meets the following requirements:
 
 - **Operating System:** Linux, macOS, or Windows with [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install) installed
-- **Python:** 3.8 or later
+- **Python:** 3.9 or later
 - **RAM:** Minimum 16 GB (32 GB or more recommended)
 - **Disk Space:** `kakapo` downloads and processes files, as specified by user; while they will be stored in a compressed form, depending on the number of samples in your analysis, you may need hundreds of gigabytes of free disk space
 
