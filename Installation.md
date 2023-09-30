@@ -33,13 +33,13 @@ In case none of the above commands work, you may not have `pip` installed. Follo
 
 ## Dependencies
 
-`kakapo` can download most of the required dependencies on its own, however you will have to install **Java** (for Trimmomatic) and **Perl** (for Rcorrector) before running `kakapo`. Additionally, **gzip** is required, but will probably be installed on your system already. I highly recommend installing **pigz** as well as it will speed up compression steps by utilizing multiple CPU threads.
+`kakapo` can download most of the required dependencies on its own, however you will have to install a few build tools, **Java** (for Trimmomatic), and **Perl** (for Rcorrector) before running `kakapo`. Additionally, **gzip** is required, but will probably be installed on your system already. I highly recommend installing **pigz** as well as it will speed up compression steps by utilizing multiple CPU threads.
 
 On an Ubuntu system these dependencies can be installed by running:
 
 ```bash
 sudo apt update
-sudo apt install pigz default-jre perl
+sudo apt install pigz default-jre perl build-essential cmake
 ```
 
 ## Installation Steps
@@ -111,7 +111,7 @@ sudo apt install pigz default-jre perl
    export PATH="$PATH:${HOME}/Library/Python/3.X/bin"
    ```
 
-4. `kakapo` is now installed, but not quite ready to use without its dependencies. It can install these additional dependencies on its own. They are installed in the directory `${HOME}/.local/share/kakapo/dependencies` and should not interfere with other software on your computer. 
+4. `kakapo` is now installed, but not quite ready to use without its dependencies. It can install these additional dependencies on its own. They are installed in the directory `${HOME}/.local/share/kakapo/dependencies` and should not interfere with other software on your computer.
 
     To only install those dependencies that cannot be currently found on your system, run this command:
 
