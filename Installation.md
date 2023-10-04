@@ -43,6 +43,12 @@ xcode-select --install
 
 A window will pop up, follow the instructions to complete the installation.
 
+Additionally, on Macs with Apple M1/M2 CPUs, you will have to install Rossetta 2:
+
+```bash
+/usr/sbin/softwareupdate --install-rosetta --agree-to-license
+```
+
 You can install Java by downloading the installer directly from [java.com](https://www.java.com) or by using [Homebrew](https://docs.brew.sh/Installation):
 
 ```bash
