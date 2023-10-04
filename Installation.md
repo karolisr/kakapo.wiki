@@ -35,6 +35,8 @@ In case none of the above commands work, you may not have `pip` installed. Follo
 
 `kakapo` can download most of the required dependencies on its own, however you will have to install a few build tools, **Java** (for Trimmomatic), and **Perl** (for Rcorrector) before running `kakapo`. Additionally, **gzip** is required, but will probably be installed on your system already. I highly recommend installing **pigz** as well as it will speed up compression steps by utilizing multiple CPU threads.
 
+### macOS
+
 On macOS you will first have to install "Command Line Developer Tools":
 
 ```bash
@@ -54,6 +56,8 @@ You can install Java by downloading the installer directly from [java.com](https
 ```bash
 brew install openjdk
 ```
+
+### Linux
 
 On an Ubuntu system these dependencies can be installed by running:
 
