@@ -43,6 +43,12 @@ xcode-select --install
 
 A window will pop up, follow the instructions to complete the installation.
 
+You can install Java by downloading the installer directly from [java.com](https://www.java.com) or by using [Homebrew](https://docs.brew.sh/Installation):
+
+```bash
+brew install openjdk
+```
+
 On an Ubuntu system these dependencies can be installed by running:
 
 ```bash
