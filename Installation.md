@@ -35,6 +35,14 @@ In case none of the above commands work, you may not have `pip` installed. Follo
 
 `kakapo` can download most of the required dependencies on its own, however you will have to install a few build tools, **Java** (for Trimmomatic), and **Perl** (for Rcorrector) before running `kakapo`. Additionally, **gzip** is required, but will probably be installed on your system already. I highly recommend installing **pigz** as well as it will speed up compression steps by utilizing multiple CPU threads.
 
+On macOS you will first have to install "Command Line Developer Tools":
+
+```bash
+xcode-select --install
+```
+
+A window will pop up, follow the instructions to complete the installation.
+
 On an Ubuntu system these dependencies can be installed by running:
 
 ```bash
