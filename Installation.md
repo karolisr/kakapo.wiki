@@ -135,18 +135,18 @@ sudo apt install git python3-pip python3-venv default-jre pigz cmake libbz2-dev 
    export PATH="$PATH:${HOME}/Library/Python/3.X/bin"
    ```
 
-### Alternative installation: Using Python virtual environment
+    **Alternative installation**: Using Python virtual environment
 
-```bash
-KKPVENV="~/venv-kakapo"
+    ```bash
+    KKPVENV="~/venv-kakapo"
 
-python3 -m venv "${KKPVENV}"
+    python3 -m venv "${KKPVENV}"
 
-"${KKPVENV}"/bin/pip install wheel
-"${KKPVENV}"/bin/pip install --upgrade git+https://github.com/karolisr/kakapo
+    "${KKPVENV}"/bin/pip install wheel
+    "${KKPVENV}"/bin/pip install --upgrade git+https://github.com/karolisr/kakapo
 
-"${KKPVENV}"/bin/kakapo
-```
+    "${KKPVENV}"/bin/kakapo
+    ```
 
 4. `kakapo` is now installed, but not quite ready to use without its dependencies. It can install these additional dependencies on its own. They are installed in the directory `${HOME}/.local/share/kakapo/dependencies` and should not interfere with other software on your computer.
 
