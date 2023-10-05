@@ -138,7 +138,7 @@ sudo apt install git python3-pip python3-venv default-jre pigz cmake libbz2-dev 
     **Alternative installation**: Using Python virtual environment
 
     ```bash
-    KKPVENV="~/venv-kakapo"
+    KKPVENV="${HOME}/venv-kakapo"
 
     python3 -m venv "${KKPVENV}"
 
