@@ -6,8 +6,9 @@ Studies in many fields within life sciences increasingly rely on RNA sequencing 
 
 `kakapo` can be flexibly employed to extract arbitrary loci, such as those commonly used for phylogenetic inference in systematics.
 
-## A brief overview of `kakapo` from the Botany 2020 conference
+## A brief overview of `kakapo`
 [<img width="420" alt="yt1" src="https://github.com/karolisr/kakapo/assets/2320003/81704438-0bdf-474c-8df4-3c1ccb591b07">](https://youtu.be/2D04DQlV6CA)
+
 
 ## Installation and Usage
 
