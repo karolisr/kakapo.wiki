@@ -45,7 +45,7 @@ xcode-select --install
 
 A window will pop up, follow the instructions to complete the installation.
 
-Additionally, on Macs with Apple M1/M2 CPUs, you will have to install Rossetta 2:
+Additionally, on Macs with Apple M1/M2 CPUs, you will have to install Rosetta 2:
 
 ```bash
 /usr/sbin/softwareupdate --install-rosetta --agree-to-license
